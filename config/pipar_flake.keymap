@@ -18,6 +18,16 @@
         triggers-per-rotation = <24>;
     };
 
+    behaviors {
+        // Rotation taps key positions 9 (left) and 10 (right)
+        enc_keys: enc_keys {
+            compatible = "zmk,behavior-sensor-position";
+            #sensor-binding-cells = <0>;
+            ccw-position = <9>;
+            cw-position = <10>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -32,9 +42,10 @@
 &kp TAB         &kp LEFT_WIN    &to 1
 &kp BACKSPACE   &kp UP_ARROW    &kp ENTER
 &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW
+&kp C_VOLUME_DOWN  &kp C_VOLUME_UP
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
+            sensor-bindings = <&enc_keys>;
         };
 
         function_layer {
@@ -48,9 +59,10 @@
 &bt BT_CLR    &none         &to 2
 &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2
 &bt BT_SEL 3  &bt BT_SEL 4  &trans
+&kp C_VOL_UP  &kp C_VOL_DN
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP>;
+            sensor-bindings = <&enc_keys>;
         };
 
         layer_2 {
@@ -58,7 +70,28 @@
 &kp C_PAUSE  &kp PRINTSCREEN  &to 0
 &kp INS      &kp HOME         &kp LC(C)
 &kp DELETE   &kp END          &kp LC(V)
+&trans       &trans
             >;
+
+            sensor-bindings = <&enc_keys>;
+        };
+
+        // Spare layer that can be added from Studio
+        extra1 {
+            status = "reserved";
+            sensor-bindings = <&enc_keys>;
+        };
+
+        // Spare layer that can be added from Studio
+        extra2 {
+            status = "reserved";
+            sensor-bindings = <&enc_keys>;
+        };
+
+        // Spare layer that can be added from Studio
+        extra3 {
+            status = "reserved";
+            sensor-bindings = <&enc_keys>;
         };
     };
 };

@@ -5,11 +5,11 @@
  */
 
 #include <dt-bindings/zmk/matrix_transform.h>
+#include <physical_layouts.dtsi>
 
 / {
   chosen {
-    zmk,kscan = &kscan0;
-    zmk,matrix-transform = &default_transform;
+    zmk,physical-layout = &physical_layout0;
     zmk,backlight = &backlight;
     zephyr,display = &oled;
   };
@@ -41,14 +41,37 @@
       ;
     };
 
+  physical_layout0: physical_layout_0 {
+    compatible = "zmk,physical-layout";
+    display-name = "Pipar Flake";
+    kscan = <&kscan0>;
+    transform = <&default_transform>;
+    /* Last two keys: encoder turned left / right */
+    keys
+        = <&key_physical_attrs 100 100   0   0 0 0 0>
+            , <&key_physical_attrs 100 100 100   0 0 0 0>
+            , <&key_physical_attrs 100 100 200   0 0 0 0>
+            , <&key_physical_attrs 100 100   0 100 0 0 0>
+            , <&key_physical_attrs 100 100 100 100 0 0 0>
+            , <&key_physical_attrs 100 100 200 100 0 0 0>
+            , <&key_physical_attrs 100 100   0 200 0 0 0>
+            , <&key_physical_attrs 100 100 100 200 0 0 0>
+            , <&key_physical_attrs 100 100 200 200 0 0 0>
+            , <&key_physical_attrs 100 100 325   0 0 0 0>
+            , <&key_physical_attrs 100 100 425   0 0 0 0>
+        ;
+  };
+
   default_transform: keymap_transform_0 {
     compatible = "zmk,matrix-transform";
     columns = <3>;
-    rows = <3>;
+    rows = <4>;
     map = <
             RC(0, 0) RC(0, 1) RC(0, 2)
             RC(1, 0) RC(1, 1) RC(1, 2)
             RC(2, 0) RC(2, 1) RC(2, 2)
+            /* virtual, encoder rotation: left, right */
+            RC(3, 0) RC(3, 1)
     >;
   };
 

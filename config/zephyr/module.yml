@@ -1,3 +1,6 @@
 build:
+  cmake: zmk-module
+  kconfig: zmk-module/Kconfig
   settings:
     board_root: .
+    dts_root: zmk-module

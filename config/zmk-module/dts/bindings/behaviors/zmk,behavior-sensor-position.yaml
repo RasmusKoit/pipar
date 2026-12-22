@@ -1,0 +1,22 @@
+description: |
+  Turns encoder rotation into taps of two key positions, so that each rotation
+  direction can be assigned in ZMK Studio like any other key.
+
+compatible: "zmk,behavior-sensor-position"
+
+
+properties:
+  "#sensor-binding-cells":
+    type: int
+    required: true
+    const: 0
+  cw-position:
+    type: int
+    required: true
+  ccw-position:
+    type: int
+    required: true
+  tap-ms:
+    type: int
+    default: 15
+
